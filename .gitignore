@@ -1,0 +1,17 @@
+# Dependencias
+node_modules/
+
+# Base de datos antigua (SQLite)
+data.db
+*.sqlite
+
+# Entorno y Secretos
+.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Vercel
+.vercel

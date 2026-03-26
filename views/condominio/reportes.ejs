@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes - <%= condominio.nombre %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-4">
+        <h2>Reportes y Recibos: <%= condominio.nombre %></h2>
+        <a href="/condominio/<%= condominio.id %>" class="btn btn-secondary btn-sm mb-4">Volver</a>
+
+        <div class="row">
+            <!-- Generar Recibos -->
+            <div class="col-md-6 mb-4">
+                <div class="card p-4 shadow-sm border-success h-100">
+                    <h5 class="text-success">Generar Recibos Mensuales</h5>
+                    <p class="text-muted small">Cálculo igualitario + Fondo de Reserva.</p>
+                    <form action="/condominio/<%= condominio.id %>/recibos/generar" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label">Seleccionar Mes (YYYY-MM)</label>
+                            <input type="month" name="mes" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">% Fondo Reserva (Imprevistos)</label>
+                            <input type="number" step="0.1" name="porcentaje_reserva" class="form-control" value="<%= condominio.fondo_reserva_porcentaje %>">
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Generar Recibos</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Proyectar Cuota -->
+            <div class="col-md-6 mb-4">
+                <div class="card p-4 shadow-sm border-warning h-100">
+                    <h5 class="text-warning">Proyectar Cuota Futura</h5>
+                    <p class="text-muted small">Simular cuota sumando gastos probables o reparaciones.</p>
+                    <form action="/condominio/<%= condominio.id %>/proyectar-cuota" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label">Mes Base (opcional)</label>
+                            <input type="month" name="mes" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Gasto Adicional Probable ($)</label>
+                            <input type="number" step="0.01" name="gastos_adicionales" class="form-control" placeholder="Ej: 500.00">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Motivo de la Reparación/Gasto</label>
+                            <input type="text" name="descripcion_proyeccion" class="form-control" placeholder="Ej: Reparación Ascensor">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">% Fondo Reserva</label>
+                            <input type="number" step="0.1" name="porcentaje_reserva" class="form-control" value="<%= condominio.fondo_reserva_porcentaje %>">
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100 text-dark">Calcular Proyección</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Otros Reportes -->
+            <div class="col-md-6 mb-4">
+                <div class="card p-4 shadow-sm border-primary">
+                    <h5 class="text-primary">Balance Financiero</h5>
+                    <p class="text-muted small">Relación de ingresos vs gastos generales.</p>
+                    <a href="/condominio/<%= condominio.id %>/balance" class="btn btn-primary w-100">Ver Balance</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card p-4 shadow-sm border-info">
+                    <h5 class="text-info">Gestión de Nóminas</h5>
+                    <p class="text-muted small">Control de sueldos y deducciones.</p>
+                    <a href="/condominio/<%= condominio.id %>/nomina/gestionar" class="btn btn-info w-100 text-white">Administrar Nóminas</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <%- include('../partials/feedback') %>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

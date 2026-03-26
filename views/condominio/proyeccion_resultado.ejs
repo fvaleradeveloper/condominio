@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado Proyección - <%= condominio.nombre %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-4">
+        <div class="d-flex align-items-center mb-3">
+            <% if (condominio.logo_url) { %>
+                <img src="<%= condominio.logo_url %>" alt="Logo" class="me-3" style="height: 50px;">
+            <% } %>
+            <div>
+                <h2 class="mb-0">Proyección de Cuota: <%= mes || 'Mes Seleccionado' %></h2>
+                <p class="text-muted mb-0"><%= condominio.nombre %></p>
+            </div>
+        </div>
+        <a href="/condominio/<%= condominio.id %>/reportes" class="btn btn-secondary btn-sm mb-4">Volver a Reportes</a>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-warning text-dark">Resumen de Proyección</div>
+                    <div class="card-body">
+                        <table class="table">
+                            <tr>
+                                <td><strong>Gastos Reales del Mes:</strong></td>
+                                <td class="text-end">$<%= totalEgresosActuales.toFixed(2) %></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gastos Adicionales Proyectados (<%= descripcion_proyeccion %>):</strong></td>
+                                <td class="text-end text-danger">+$<%= gastos_adicionales.toFixed(2) %></td>
+                            </tr>
+                            <tr class="table-light">
+                                <td><strong>Subtotal:</strong></td>
+                                <td class="text-end fw-bold">$<%= (totalEgresosActuales + gastos_adicionales).toFixed(2) %></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fondo de Reserva (<%= porcentaje_reserva %>%):</strong></td>
+                                <td class="text-end">+$<%= ((totalEgresosActuales + gastos_adicionales) * porcentaje_reserva / 100).toFixed(2) %></td>
+                            </tr>
+                            <tr class="table-dark">
+                                <td><h5>Total General Proyectado:</h5></td>
+                                <td class="text-end"><h5>$<%= montoConReserva.toFixed(2) %></h5></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card bg-light border-primary shadow-sm">
+                    <div class="card-body text-center">
+                        <h4>Cuota Proyectada por Propietario</h4>
+                        <p class="text-muted small">Dividido equitativamente entre <%= totalUnidades %> unidades.</p>
+                        <h1 class="text-primary">$<%= cuotaProyectada.toFixed(2) %></h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <%- include('../partials/feedback') %>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

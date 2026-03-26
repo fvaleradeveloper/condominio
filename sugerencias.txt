@@ -1,0 +1,3 @@
+[26-03-2026 14:03] Usuario: admin | Pantalla: /condominio/1/reportes
+Sugerencia: en los labels aparece todavia (YYYY-MM) y no (MM-YYYY)
+--------------------------------------------------

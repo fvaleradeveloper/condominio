@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Gasto - Gestión de Condominios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card p-4 shadow-sm">
+                    <h3>Registrar Nuevo Movimiento (Perú)</h3>
+                    <hr>
+                    <form action="/condominio/<%= condominio_id %>/gastos/nuevo" method="POST">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Tipo de Movimiento</label>
+                                <select name="tipo" class="form-select" required>
+                                    <option value="egreso">Egreso (Gasto del Condominio)</option>
+                                    <option value="ingreso">Ingreso (Otro Ingreso)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Tipo de Comprobante</label>
+                                <select name="tipo_comprobante" class="form-select" required>
+                                    <option value="Factura">Factura (IGV 18%)</option>
+                                    <option value="Boleta">Boleta</option>
+                                    <option value="RHE">Recibo por Honorarios (RHE)</option>
+                                    <option value="Otro">Otro / Nota de Venta</option>
+                                </select>
+                            </div>
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">Descripción</label>
+                                <input type="text" name="descripcion" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Monto (S/)</label>
+                                <input type="number" step="0.01" name="monto" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Fecha</label>
+                                <input type="date" name="fecha" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Serie y Correlativo</label>
+                                <input type="text" name="serie_correlativo" class="form-control" placeholder="Ej: F001-000123">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">¿El monto ingresado ya incluye IGV?</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="incluye_igv" value="1" id="igv_si" checked>
+                                    <label class="form-check-label" for="igv_si">Sí, ya lo incluye</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="incluye_igv" value="0" id="igv_no">
+                                    <label class="form-check-label" for="igv_no">No, sumar 18% (Solo Facturas)</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Categoría</label>
+                                <select name="categoria" class="form-select">
+                                    <option value="mantenimiento">Mantenimiento</option>
+                                    <option value="servicios">Servicios (Agua, Luz, etc.)</option>
+                                    <option value="reparaciones">Reparaciones</option>
+                                    <option value="otros">Otros</option>
+                                </select>
+                            </div>
+                        </div>
+                        <hr>
+                        <button type="submit" class="btn btn-primary">Guardar Movimiento</button>
+                        <a href="/condominio/<%= condominio_id %>" class="btn btn-secondary">Cancelar</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

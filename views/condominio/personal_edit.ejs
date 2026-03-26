@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Personal - Gestión de Condominios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card p-4 shadow-sm">
+                    <h3>Editar Personal: <%= p.nombre %></h3>
+                    <hr>
+                    <form action="/condominio/<%= condominio_id %>/personal/editar/<%= p.id %>" method="POST">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nombre Completo</label>
+                                <input type="text" name="nombre" class="form-control" value="<%= p.nombre %>" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Cargo</label>
+                                <input type="text" name="cargo" class="form-control" value="<%= p.cargo %>">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Teléfono</label>
+                                <input type="text" name="telefono" class="form-control" value="<%= p.telefono %>">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Sueldo Base (S/)</label>
+                                <input type="number" step="0.01" name="salario" class="form-control" value="<%= p.salario %>" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Fecha de Ingreso</label>
+                                <input type="date" name="fecha_ingreso" class="form-control" value="<%= p.fecha_ingreso %>">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Asignación Familiar</label>
+                                <select name="asignacion_familiar" class="form-select">
+                                    <option value="0" <%= p.asignacion_familiar === 0 ? 'selected' : '' %>>No (Sin hijos menores)</option>
+                                    <option value="1" <%= p.asignacion_familiar === 1 ? 'selected' : '' %>>Sí (Tiene hijos menores)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Régimen Pensionario</label>
+                                <select name="regimen_pensionario" class="form-select" onchange="toggleAfpFields(this.value)">
+                                    <option value="ONP" <%= p.regimen_pensionario === 'ONP' ? 'selected' : '' %>>ONP (13%)</option>
+                                    <option value="AFP" <%= p.regimen_pensionario === 'AFP' ? 'selected' : '' %>>AFP (~12%)</option>
+                                </select>
+                            </div>
+                            <div id="afp_fields" class="col-md-12 row" style="display:<%= p.regimen_pensionario === 'AFP' ? 'block' : 'none' %>"></div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Nombre de AFP</label>
+                                    <input type="text" name="afp_nombre" class="form-control" value="<%= p.afp_nombre %>" placeholder="Integra, Prima, etc.">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">CUSPP</label>
+                                    <input type="text" name="cuspp" class="form-control" value="<%= p.cuspp %>" placeholder="Código Único">
+                                </div>
+                            </div>
+                        </div>
+                        <hr>
+                        <button type="submit" class="btn btn-primary">Actualizar</button>
+                        <a href="/condominio/<%= condominio_id %>" class="btn btn-secondary">Cancelar</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAfpFields(val) {
+            document.getElementById('afp_fields').style.display = (val === 'AFP') ? 'flex' : 'none';
+        }
+    </script>
+</body>
+</html>

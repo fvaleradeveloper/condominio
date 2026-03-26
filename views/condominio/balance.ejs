@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balance Financiero - Condominios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-4">
+        <div class="d-flex align-items-center mb-3">
+            <% if (condominio.logo_url) { %>
+                <img src="<%= condominio.logo_url %>" alt="Logo" class="me-3" style="height: 50px;">
+            <% } %>
+            <div>
+                <h2 class="mb-0">Balance de Ingresos y Gastos</h2>
+                <p class="text-muted mb-0"><%= condominio.nombre %></p>
+            </div>
+        </div>
+        <a href="/condominio/<%= condominio.id %>" class="btn btn-secondary btn-sm mb-4">Volver</a>
+
+        <div class="card p-4 mb-4 shadow-sm">
+            <form action="/condominio/<%= condominio.id %>/balance" method="GET" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label">Desde</label>
+                    <input type="date" name="inicio" class="form-control" value="<%= inicio %>" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Hasta</label>
+                    <input type="date" name="fin" class="form-control" value="<%= fin %>" required>
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-primary w-100">Generar Balance</button>
+                </div>
+            </form>
+        </div>
+
+        <% if (inicio && fin) { %>
+            <div class="row">
+                <!-- Ingresos -->
+                <div class="col-md-6">
+                    <div class="card border-success">
+                        <div class="card-header bg-success text-white">Ingresos (Pagos de Propietarios)</div>
+                        <div class="card-body p-0">
+                            <table class="table table-sm table-hover mb-0">
+                                <thead>
+                                    <tr><th>Fecha</th><th>Descripción</th><th>Monto</th></tr>
+                                </thead>
+                                <tbody>
+                                    <% ingresos.forEach(i => { %>
+                                        <tr><td><%= i.fecha %></td><td><%= i.descripcion %></td><td>$<%= i.monto.toFixed(2) %></td></tr>
+                                    <% }) %>
+                                </tbody>
+                                <tfoot class="table-light">
+                                    <tr><th colspan="2">Total Ingresos</th><th>$<%= totalIngresos.toFixed(2) %></th></tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Egresos -->
+                <div class="col-md-6">
+                    <div class="card border-danger">
+                        <div class="card-header bg-danger text-white">Egresos (Gastos Generales)</div>
+                        <div class="card-body p-0">
+                            <table class="table table-sm table-hover mb-0">
+                                <thead>
+                                    <tr><th>Fecha</th><th>Descripción</th><th>Monto</th></tr>
+                                </thead>
+                                <tbody>
+                                    <% egresos.forEach(e => { %>
+                                        <tr><td><%= e.fecha %></td><td><%= e.descripcion %></td><td>$<%= e.monto.toFixed(2) %></td></tr>
+                                    <% }) %>
+                                </tbody>
+                                <tfoot class="table-light">
+                                    <tr><th colspan="2">Total Gastos</th><th>$<%= totalEgresos.toFixed(2) %></th></tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4 bg-light shadow-sm">
+                <div class="card-body text-center">
+                    <h4>Resultado del Periodo</h4>
+                    <h2 class="<%= (totalIngresos - totalEgresos) >= 0 ? 'text-success' : 'text-danger' %>">
+                        $<%= (totalIngresos - totalEgresos).toFixed(2) %>
+                    </h2>
+                </div>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>
